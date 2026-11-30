@@ -1,5 +1,9 @@
 import { jsonParseLinter } from '@codemirror/lang-json'
-import { indentUnit, syntaxHighlighting } from '@codemirror/language'
+import {
+  indentUnit,
+  language as activeLanguage,
+  syntaxHighlighting,
+} from '@codemirror/language'
 import { linter, lintGutter } from '@codemirror/lint'
 import {
   defaultKeymap,
@@ -9,7 +13,12 @@ import {
   undo,
   redo,
 } from '@codemirror/commands'
-import { Compartment, EditorState, type Extension } from '@codemirror/state'
+import {
+  Compartment,
+  EditorState,
+  StateEffect,
+  type Extension,
+} from '@codemirror/state'
 import {
   drawSelection,
   dropCursor,
@@ -155,41 +164,58 @@ export function createMarkdownEditor(
   let spellcheckOn = options.spellcheck
   let languageGen = 0
 
+  const initialLanguage = languageSupport(currentFileName)
+  const extensions = [
+    history(),
+    drawSelection(),
+    dropCursor(),
+    highlightActiveLine(),
+    keymap.of([...lineSelectionKeys, ...defaultKeymap, ...historyKeymap]),
+    lintGutter(),
+    language.of(initialLanguage instanceof Promise ? [] : initialLanguage),
+    highlighting.of(highlightExtension(currentFileName)),
+    lint.of(lintExtension(currentFileName)),
+    editorTheme,
+    EditorView.editorAttributes.of((view) =>
+      view.state.selection.ranges.some((range) => !range.empty)
+        ? { 'data-selecting': 'true' }
+        : null,
+    ),
+    writable.of(EditorState.readOnly.of(!options.writable)),
+    numbers.of(lineNumberExtension(options.lineNumbers)),
+    wrap.of(wrapExtension(options.softWrap)),
+    indent.of(indentExtension(options.indentUnit)),
+    attrs.of(spellcheckAttributes(spellcheckOn, currentFileName)),
+  ]
+  const cached = options.position?.parsed
+  const position =
+    cached && cached.doc.toString() !== options.doc
+      ? undefined
+      : options.position
+  const selection = position?.selection
+  const state =
+    cached && position
+      ? cached.update({
+          effects: StateEffect.reconfigure.of(extensions),
+          selection,
+        }).state
+      : EditorState.create({ doc: options.doc, selection, extensions })
+
+  const { onChange } = options
   const view = new EditorView({
     parent,
-    scrollTo: options.position?.scroll,
-    state: EditorState.create({
-      doc: options.doc,
-      selection: options.position?.selection,
-      extensions: [
-        history(),
-        drawSelection(),
-        dropCursor(),
-        highlightActiveLine(),
-        keymap.of([...lineSelectionKeys, ...defaultKeymap, ...historyKeymap]),
-        lintGutter(),
-        language.of([]),
-        highlighting.of(highlightExtension(currentFileName)),
-        lint.of(lintExtension(currentFileName)),
-        editorTheme,
-        EditorView.editorAttributes.of((view) =>
-          view.state.selection.ranges.some((range) => !range.empty)
-            ? { 'data-selecting': 'true' }
-            : null,
-        ),
-        writable.of(EditorState.readOnly.of(!options.writable)),
-        numbers.of(lineNumberExtension(options.lineNumbers)),
-        wrap.of(wrapExtension(options.softWrap)),
-        indent.of(indentExtension(options.indentUnit)),
-        attrs.of(spellcheckAttributes(spellcheckOn, currentFileName)),
-        EditorView.updateListener.of((update) => {
-          if (update.docChanged) {
-            options.onChange(update.state.doc.toString())
-          }
-        }),
-      ],
-    }),
+    state,
+    scrollTo: position?.scroll,
+    dispatchTransactions(transactions, editor) {
+      editor.update(transactions)
+      if (transactions.some((tr) => tr.docChanged))
+        onChange(editor.state.doc.toString())
+    },
   })
+
+  // Flush CodeMirror's first layout while mounting a restored, visible pane.
+  // Its scroll target otherwise takes effect in the next animation frame.
+  if (position && view.scrollDOM.clientHeight) view.lineBlockAtHeight(0)
 
   function setDoc(text: string, isolated = false) {
     if (view.state.doc.toString() === text) {
@@ -203,15 +229,22 @@ export function createMarkdownEditor(
 
   function applyFileName(fileName: string) {
     currentFileName = fileName
-    const gen = ++languageGen
+    const support = languageSupport(fileName)
+    languageGen++
     view.dispatch({
       effects: [
+        language.reconfigure(support instanceof Promise ? [] : support),
         highlighting.reconfigure(highlightExtension(fileName)),
         lint.reconfigure(lintExtension(fileName)),
         attrs.reconfigure(spellcheckAttributes(spellcheckOn, fileName)),
       ],
     })
-    void languageSupport(fileName).then((support) => {
+    if (support instanceof Promise) finishLanguageLoad(support)
+  }
+
+  function finishLanguageLoad(pending: Promise<Extension>) {
+    const gen = languageGen
+    void pending.then((support) => {
       if (gen !== languageGen) {
         return
       }
@@ -221,7 +254,7 @@ export function createMarkdownEditor(
     })
   }
 
-  applyFileName(currentFileName)
+  if (initialLanguage instanceof Promise) finishLanguageLoad(initialLanguage)
 
   return {
     setDoc,
@@ -259,10 +292,17 @@ export function createMarkdownEditor(
         effects: indent.reconfigure(indentExtension(spaces)),
       })
     },
-    position: () => ({
-      selection: view.state.selection,
-      scroll: view.scrollSnapshot(),
-    }),
+    position() {
+      const state = view.state
+      const parser = state.facet(activeLanguage)
+      return {
+        selection: state.selection,
+        scroll: view.scrollSnapshot(),
+        parsed: parser
+          ? state.update({ effects: StateEffect.reconfigure.of(parser) }).state
+          : undefined,
+      }
+    },
     selection() {
       const range = view.state.selection.main
       return { start: range.from, end: range.to }

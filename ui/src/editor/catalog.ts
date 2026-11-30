@@ -7,6 +7,8 @@ import { isMarkdownPath } from '../lib/tree'
 import { elixirLanguage } from './elixir'
 import { editorFileName } from './language'
 
+const markdownSupport = markdown({ addKeymap: true })
+
 /** CodeMirror / Elixir language name for `relPath`, or null for plain text. */
 export function matchedLanguageName(relPath: string): string | null {
   if (!relPath) {
@@ -23,9 +25,11 @@ export function matchedLanguageName(relPath: string): string | null {
 }
 
 /** Language support for `relPath`, or an empty extension for plain text. */
-export async function languageSupport(relPath: string): Promise<Extension> {
+export function languageSupport(
+  relPath: string,
+): Extension | Promise<Extension> {
   if (isMarkdownPath(relPath)) {
-    return markdown({ addKeymap: true })
+    return markdownSupport
   }
   const fileName = editorFileName(relPath)
   if (/\.(ex|exs)$/i.test(fileName)) {
@@ -35,5 +39,5 @@ export async function languageSupport(relPath: string): Promise<Extension> {
   if (!desc) {
     return []
   }
-  return desc.load()
+  return desc.support ?? desc.load()
 }
