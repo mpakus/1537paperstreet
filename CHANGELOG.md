@@ -10,6 +10,13 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Updated the HTML sanitizer, URL parser, and cookie library to address
   RUSTSEC-2026-0533, RUSTSEC-2026-0592, and RUSTSEC-2026-0594.
 
+## [0.14.2] - 2026-11-30
+
+### Fixed
+
+- Switching document tabs in Edit or Split shows Markdown quotes and inline
+  code in their correct fonts from the first frame, even deep in a long note.
+
 ## [0.14.1] - 2026-11-30
 
 ### Security

@@ -1,8 +1,10 @@
-import type { EditorSelection } from '@codemirror/state'
+import type { EditorSelection, EditorState } from '@codemirror/state'
 import type { EditorView } from '@codemirror/view'
 
 /** In-memory position for an open source document. */
 export type EditorPosition = {
+  /** Parser state for the matching open buffer. Never serialized. */
+  parsed?: EditorState
   selection: EditorSelection
   scroll: ReturnType<EditorView['scrollSnapshot']>
 }
