@@ -6,7 +6,7 @@ Status: Accepted for T-218, explicitly requested through
 ## Decision
 
 `ps-core::crypto` owns standard binary age v1 encryption and authenticated,
-strict UTF-8 decryption. `age = "=0.11.5"` manages all keys, salts, nonces and
+strict UTF-8 decryption. The pinned upstream `age` library manages all keys, salts, nonces and
 scrypt calibration. No custom format, vault, schema change, keychain entry,
 network call, armor, or public-key mode is added.
 
@@ -23,6 +23,12 @@ remove the latter's unconditional P-256/HPKE dependency on affected
 document writer are unchanged. Compatibility in both directions and the
 build-time maintenance exception are recorded in
 [the dependency validation report](../SECURITY_DEPENDENCIES_2026-10.md).
+
+T-234 (2026-11-30) pins upstream rage revision
+`11c93ccd835302b94cacda33c480dc0327ac40b6` because published age releases
+require curve25519-dalek 4. This revision resolves x25519-dalek 3.0.0,
+curve25519-dalek 5.1.0 and crypto-bigint 0.7.11. Return to crates.io when a
+published version supports the patched dependencies.
 
 The Windows lock fix promotes the existing transitive `same-file` 1.0.6 to a
 direct dependency for portable file-identity checks on live handles. This adds

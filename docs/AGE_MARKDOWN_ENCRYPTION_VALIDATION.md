@@ -34,7 +34,7 @@ advisory alongside the existing dependency warnings; npm reports zero vulnerabil
 
 ## Implemented
 
-- Standard binary age v1/scrypt, now pinned age 0.11.5 by T-226; complete authentication and
+- Standard binary age v1/scrypt, upstream age revision pinned in ADR-013; complete authentication and
   strict UTF-8 before source enters the editor. X25519 and armor are rejected.
 - Protected create, unlock, Preview/Edit/Split, Save, Lock, conversion, password
   changes and explicit no-clobber plaintext export. Conversion keeps its source

@@ -10,9 +10,9 @@ path = "src/lib.rs"
 
 [dependencies]
 redb = "4.4.0"
-# The 0.11.5 maintenance release supports our scrypt-only format without the
-# vulnerable crypto-bigint dependency pulled in by 0.12.1's P-256 recipients.
-age = { version = "=0.11.5", default-features = false }
+# Published age releases require curve25519-dalek 4. Pin upstream's migration
+# to x25519-dalek 3 until a crates.io release supports the patched backend.
+age = { version = "=0.12.1", git = "https://github.com/str4d/rage", rev = "11c93ccd835302b94cacda33c480dc0327ac40b6", default-features = false }
 tempfile = "3.27.0"
 zeroize = "1"
 same-file = "1.0.6"

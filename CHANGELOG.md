@@ -12,6 +12,11 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [0.14.1] - 2026-11-30
 
+### Security
+
+- Updated the encryption dependency to use curve25519-dalek 5.1.0, which
+  fixes RUSTSEC-2026-0620. Existing passphrase-encrypted notes remain compatible.
+
 ### Fixed
 
 - Switching between open files restores the editor selection and visible text,
