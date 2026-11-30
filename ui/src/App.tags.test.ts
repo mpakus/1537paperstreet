@@ -24,6 +24,7 @@ vi.mock('./editor/setup', () => ({
       setLineNumbers: vi.fn(),
       setSoftWrap: vi.fn(),
       setIndentUnit: vi.fn(),
+      position: vi.fn(),
       refresh: vi.fn(),
       destroy: () => input.remove(),
     }

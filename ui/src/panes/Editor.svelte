@@ -2,11 +2,12 @@
   import { untrack } from 'svelte'
 
   import { usesCodeEditor } from '../editor/language'
-  import type { MarkdownEditor } from '../editor/types'
+  import type { EditorPosition, MarkdownEditor } from '../editor/types'
 
   let {
     value = $bindable(''),
     api = $bindable(null),
+    position,
     fileName = '',
     writable = true,
     spellcheck = true,
@@ -17,6 +18,7 @@
   }: {
     value: string
     api?: MarkdownEditor | null
+    position?: EditorPosition
     fileName?: string
     writable?: boolean
     spellcheck?: boolean
@@ -37,6 +39,7 @@
     let instance: MarkdownEditor | undefined
 
     const initial = untrack(() => ({
+      position,
       doc: value,
       fileName,
       writable,
@@ -51,6 +54,7 @@
       }
       instance = createMarkdownEditor(el, {
         ...initial,
+        position: value === initial.doc ? initial.position : undefined,
         doc: value,
         onChange(text) {
           value = text

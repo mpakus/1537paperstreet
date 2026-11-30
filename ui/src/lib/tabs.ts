@@ -1,3 +1,4 @@
+import type { EditorPosition } from '../editor/types'
 import type { DocumentMeta, DocumentSource, ViewMode } from './generated/core'
 import { followRenamedPath } from './tree'
 
@@ -40,6 +41,7 @@ export type DocTab = TabPath & {
   preview: boolean
   /** Preview, Edit, or Split last used for this file. */
   viewMode: ViewMode
+  editorPosition?: EditorPosition
   /** Reading-pane scroll offset in pixels. */
   scrollTop: number
 }

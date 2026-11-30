@@ -25,6 +25,7 @@ import { errorMessage, textLint } from '../lib/ipc'
 import { languageSupport } from './catalog'
 import { codeHighlightStyle, markdownHighlightStyle } from './highlight'
 import { usesConfigLinter, usesJsonLinter, usesSyntaxLinter } from './language'
+import { lineSelectionKeys } from './line-selection'
 import { syntaxErrors } from './lint'
 import type { MarkdownEditor, MarkdownEditorOptions } from './types'
 
@@ -156,14 +157,16 @@ export function createMarkdownEditor(
 
   const view = new EditorView({
     parent,
+    scrollTo: options.position?.scroll,
     state: EditorState.create({
       doc: options.doc,
+      selection: options.position?.selection,
       extensions: [
         history(),
         drawSelection(),
         dropCursor(),
         highlightActiveLine(),
-        keymap.of([...defaultKeymap, ...historyKeymap]),
+        keymap.of([...lineSelectionKeys, ...defaultKeymap, ...historyKeymap]),
         lintGutter(),
         language.of([]),
         highlighting.of(highlightExtension(currentFileName)),
@@ -256,6 +259,10 @@ export function createMarkdownEditor(
         effects: indent.reconfigure(indentExtension(spaces)),
       })
     },
+    position: () => ({
+      selection: view.state.selection,
+      scroll: view.scrollSnapshot(),
+    }),
     selection() {
       const range = view.state.selection.main
       return { start: range.from, end: range.to }

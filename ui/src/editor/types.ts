@@ -1,5 +1,15 @@
+import type { EditorSelection } from '@codemirror/state'
+import type { EditorView } from '@codemirror/view'
+
+/** In-memory position for an open source document. */
+export type EditorPosition = {
+  selection: EditorSelection
+  scroll: ReturnType<EditorView['scrollSnapshot']>
+}
+
 /** Options for the lazily created source editor. */
 export type MarkdownEditorOptions = {
+  position?: EditorPosition
   doc: string
   fileName?: string
   writable: boolean
@@ -22,6 +32,7 @@ export type MarkdownEditor = {
   setLineNumbers: (on: boolean) => void
   setSoftWrap: (on: boolean) => void
   setIndentUnit: (spaces: number) => void
+  position: () => EditorPosition
   selection: () => { start: number; end: number }
   /** Active cursor line and document length; null while focus is elsewhere. */
   activeSourceLine: () => { line: number; lines: number } | null

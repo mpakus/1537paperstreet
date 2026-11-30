@@ -510,6 +510,7 @@
               ...tab,
               html: '',
               draftText: '',
+              editorPosition: undefined,
               docSourceMeta: null,
               viewMode: 'preview',
               docMeta: {
@@ -1675,8 +1676,9 @@
     }
     if (action.kind === 'http') {
       pinReadingScroll(scrollAtClick)
+      const documentAtClick = openMeta
       await openUrl(action.url)
-      pinReadingScroll(scrollAtClick)
+      if (openMeta === documentAtClick) pinReadingScroll(scrollAtClick)
       return
     }
     if (action.kind !== 'document' || !active) {
@@ -1859,6 +1861,7 @@
       )
       return
     }
+    if (next !== viewMode) persistCurrentTab()
     viewMode = next
     if (next !== 'preview') {
       editorOpened = true
@@ -1867,6 +1870,10 @@
       tabs = tabs.map((tab) =>
         sameTab(openMeta, tab) ? { ...tab, viewMode: next } : tab,
       )
+    }
+    if (next !== 'editor' && openMeta && !articleEl) {
+      const saved = tabs.find((tab) => sameTab(openMeta, tab))
+      if (saved) restoreReadingScroll(saved.relPath, saved.scrollTop)
     }
     if (next !== 'preview' && openMeta && !docSourceMeta) {
       await loadSource(openMeta.relPath)
@@ -2249,10 +2256,19 @@
     externalPrompt = promptAfterRename(externalPrompt, from, to)
   }
 
+  function savedEditorPosition(
+    saved = tabs.find((tab) => sameTab(openMeta, tab)),
+  ) {
+    return docSourceMeta && saved?.draftText === draftText
+      ? saved.editorPosition
+      : undefined
+  }
+
   function snapshotCurrentTab(): DocTab | null {
     if (!openMeta) {
       return null
     }
+    const saved = tabs.find((tab) => sameTab(openMeta, tab))
     return {
       ...openMeta,
       title: tabTitle(openMeta.relPath),
@@ -2260,9 +2276,16 @@
       docMeta,
       docSourceMeta,
       draftText,
-      preview: tabs.find((tab) => sameTab(openMeta, tab))?.preview ?? false,
+      preview: saved?.preview ?? false,
       viewMode,
-      scrollTop: previewScrollTop() ?? existingScroll(),
+      editorPosition:
+        (viewMode !== 'preview' ? editorApi?.position() : undefined) ??
+        savedEditorPosition(saved),
+      scrollTop:
+        pendingReadingScroll?.scrollTop ??
+        previewScrollTop() ??
+        saved?.scrollTop ??
+        0,
     }
   }
 
@@ -2278,9 +2301,8 @@
     if (!openMeta) {
       return
     }
-    const relPath = openMeta.relPath
     tabs = tabs.map((tab) =>
-      tab.relPath === relPath ? { ...tab, scrollTop: top } : tab,
+      sameTab(openMeta, tab) ? { ...tab, scrollTop: top } : tab,
     )
   }
 
@@ -2328,10 +2350,6 @@
     return true
   }
 
-  function existingScroll(): number {
-    return tabs.find((tab) => sameTab(openMeta, tab))?.scrollTop ?? 0
-  }
-
   function previewScrollTop(): number | null {
     const scroller = articleEl?.parentElement
     if (!scroller) {
@@ -2342,15 +2360,16 @@
 
   function restoreReadingScroll(relPath: string, scrollTop: number) {
     pendingAnchor = null
-    pendingReadingScroll = { relPath, scrollTop }
+    const pending = { relPath, scrollTop }
+    pendingReadingScroll = pending
     let frames = 0
     const step = () => {
-      if (pendingReadingScroll?.relPath !== relPath) {
+      if (pendingReadingScroll !== pending) {
         return
       }
       applyPendingReadingScroll()
       frames += 1
-      if (pendingReadingScroll?.relPath === relPath && frames < 8) {
+      if (pendingReadingScroll === pending && frames < 8) {
         requestAnimationFrame(step)
       }
     }
@@ -2390,7 +2409,7 @@
     docMissing = false
     revealRelPath = tab.relPath
     setSelection([fileNode(tab.relPath)])
-    restoreReadingScroll(tab.relPath, tab.scrollTop)
+    if (viewMode !== 'editor') restoreReadingScroll(tab.relPath, tab.scrollTop)
   }
 
   async function closeTab(target: TabPath) {
@@ -3350,6 +3369,7 @@
           {#if editorOpened && docSourceMeta}
             {#key `${openMeta?.projectId}:${openMeta?.relPath}`}
               <Editor
+                position={savedEditorPosition()}
                 bind:value={draftText}
                 bind:api={editorApi}
                 fileName={openMeta?.relPath ?? ''}

@@ -67,7 +67,12 @@ Other files use a language highlighter when one is available. JavaScript,
 TypeScript, Go, Rust, Java, PHP, YAML, JSON, and TOML underline syntax errors.
 Settings → File formats lists the first-class source languages.
 Save with ⌘S or Save. Switching projects keeps existing tabs and unsaved
-edits. Before closing an edited file, choose **Save** to write the changes
+edits. Returning to an open file restores the editor selection and scrolls back
+to the text you were viewing. In Split, each pane remembers its own position.
+Shift+Up and Shift+Down extend or shrink the selection one displayed row at
+a time and keep the original text column when crossing shorter rows.
+
+Before closing an edited file, choose **Save** to write the changes
 and close, or **Cancel** to keep editing. If saving fails, the tab stays open.
 Renaming the file in the tree does not reload it from
 disk, so unsaved edits stay in the editor. An external editor is still
