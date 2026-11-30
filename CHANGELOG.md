@@ -10,6 +10,17 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Updated the HTML sanitizer, URL parser, and cookie library to address
   RUSTSEC-2026-0533, RUSTSEC-2026-0592, and RUSTSEC-2026-0594.
 
+## [0.14.1] - 2026-11-30
+
+### Fixed
+
+- Switching between open files restores the editor selection and visible text,
+  including when two projects contain the same filename. Split also restores
+  the preview position independently.
+- Shift+Up and Shift+Down keep the selection anchored at the same text column
+  across short and wrapped rows. Shift+Home and macOS Command+Shift+Left
+  include leading indentation when selecting to the start of a row.
+
 ## [0.14.0] - 2026-11-23
 
 ### Added
