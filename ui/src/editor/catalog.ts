@@ -7,7 +7,17 @@ import { isMarkdownPath } from '../lib/tree'
 import { elixirLanguage } from './elixir'
 import { editorFileName } from './language'
 
-const markdownSupport = markdown({ addKeymap: true })
+const markdownSupport = markdown({
+  codeLanguages(info) {
+    const name = info.toLowerCase()
+    if (['elixir', 'ex', 'exs'].includes(name)) return elixirLanguage
+    return (
+      LanguageDescription.matchLanguageName(languages, name, false) ??
+      languages.find((language) => language.extensions.includes(name)) ??
+      null
+    )
+  },
+})
 
 /** CodeMirror / Elixir language name for `relPath`, or null for plain text. */
 export function matchedLanguageName(relPath: string): string | null {

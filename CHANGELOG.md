@@ -10,6 +10,13 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Updated the HTML sanitizer, URL parser, and cookie library to address
   RUSTSEC-2026-0533, RUSTSEC-2026-0592, and RUSTSEC-2026-0594.
 
+## [0.15.0] - 2026-12-01
+
+### Added
+
+- Edit and Split now highlight fenced Markdown code blocks by language.
+  Change the fence label to switch syntax colors as you type.
+
 ## [0.14.2] - 2026-11-30
 
 ### Fixed
@@ -798,7 +805,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
   minimized regression test.
 - ADR-001…ADR-007 and the mdBook user-guide skeleton.
 
-[Unreleased]: https://github.com/mpakus/1537paperstreet/compare/v0.13.1...HEAD
+[Unreleased]: https://github.com/mpakus/1537paperstreet/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/mpakus/1537paperstreet/compare/v0.14.2...v0.15.0
 [0.13.1]: https://github.com/mpakus/1537paperstreet/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/mpakus/1537paperstreet/compare/v0.12.2...v0.13.0
 [0.12.2]: https://github.com/mpakus/1537paperstreet/compare/v0.12.1...v0.12.2

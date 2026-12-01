@@ -32,7 +32,11 @@ import {
 import { isMarkdownPath } from '../lib/tree'
 import { errorMessage, textLint } from '../lib/ipc'
 import { languageSupport } from './catalog'
-import { codeHighlightStyle, markdownHighlightStyle } from './highlight'
+import {
+  codeHighlightStyle,
+  embeddedCodeHighlightStyle,
+  markdownHighlightStyle,
+} from './highlight'
 import { usesConfigLinter, usesJsonLinter, usesSyntaxLinter } from './language'
 import { lineSelectionKeys } from './line-selection'
 import { syntaxErrors } from './lint'
@@ -112,10 +116,12 @@ function spellcheckAttributes(on: boolean, fileName: string) {
 }
 
 function highlightExtension(fileName: string): Extension {
-  const style = isMarkdownPath(fileName)
-    ? markdownHighlightStyle
-    : codeHighlightStyle
-  return syntaxHighlighting(style, { fallback: false })
+  return isMarkdownPath(fileName)
+    ? [
+        syntaxHighlighting(markdownHighlightStyle),
+        syntaxHighlighting(embeddedCodeHighlightStyle),
+      ]
+    : syntaxHighlighting(codeHighlightStyle)
 }
 
 function lintExtension(fileName: string): Extension {
