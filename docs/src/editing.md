@@ -65,7 +65,8 @@ The editor loads CodeMirror the first time you leave Preview or apply a highligh
 marks (`#`, `*`, `` ` ``) are faded; headings, emphasis, and links stay readable.
 In Edit and Split, add a language name such as `js`, `rust`, or `elixir`
 after the opening backticks or tildes of a code block. The editor colors
-the code as you type. Omitted and unrecognized labels leave the code in
+the code as you type using the same palette as Preview. The two views can
+classify individual tokens differently. Omitted and unrecognized labels leave the code in
 plain monospace.
 Other files use a language highlighter when one is available. JavaScript,
 TypeScript, Go, Rust, Java, PHP, YAML, JSON, and TOML underline syntax errors.

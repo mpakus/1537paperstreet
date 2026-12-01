@@ -74,6 +74,7 @@
   color: var(--fg);
 }
 
+.cm-editor .cm-code-op,
 .cm-editor .cm-code-punct {
   color: var(--ed-syntax);
 }

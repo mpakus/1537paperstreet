@@ -56,6 +56,7 @@ export const codeTokenClasses = [
   'cm-code-type',
   'cm-code-prop',
   'cm-code-name',
+  'cm-code-op',
   'cm-code-punct',
 ] as const
 
@@ -96,7 +97,7 @@ export const codeHighlightStyle = HighlightStyle.define([
   { tag: tags.variableName, class: 'cm-code-name' },
   { tag: tags.constant(tags.variableName), class: 'cm-code-name' },
   { tag: tags.labelName, class: 'cm-code-name' },
-  { tag: tags.operator, class: 'cm-code-punct' },
+  { tag: tags.operator, class: 'cm-code-op' },
   { tag: tags.punctuation, class: 'cm-code-punct' },
   { tag: tags.bracket, class: 'cm-code-punct' },
   { tag: tags.angleBracket, class: 'cm-code-punct' },

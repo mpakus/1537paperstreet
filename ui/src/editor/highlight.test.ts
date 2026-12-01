@@ -56,6 +56,7 @@ describe('source editor highlighting', () => {
       'cm-code-type',
       'cm-code-prop',
       'cm-code-name',
+      'cm-code-op',
       'cm-code-punct',
     ])
     const classes = codeHighlightStyle.specs.map((spec) => spec.class)

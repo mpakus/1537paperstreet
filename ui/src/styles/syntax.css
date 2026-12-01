@@ -4,12 +4,14 @@
   line-height: 1.55;
 }
 
+.cm-editor .cm-md-code.cm-code-com,
 .preview .syntax-comment,
 .preview .syntax-punctuation.syntax-definition.syntax-comment {
   color: var(--hl-com);
   font-style: italic;
 }
 
+.cm-editor .cm-md-code.cm-code-str,
 .preview .syntax-string,
 .preview .syntax-constant.syntax-other.syntax-symbol,
 .preview .syntax-string.syntax-quoted {
@@ -17,6 +19,7 @@
   color: color-mix(in srgb, var(--hl-str) 32%, var(--fg));
 }
 
+.cm-editor .cm-md-code.cm-code-num,
 .preview .syntax-constant.syntax-numeric,
 .preview .syntax-constant.syntax-language,
 .preview .syntax-constant.syntax-other {
@@ -24,6 +27,8 @@
   color: color-mix(in srgb, var(--hl-num) 32%, var(--fg));
 }
 
+.cm-editor .cm-md-code.cm-code-kw,
+.cm-editor .cm-md-code.cm-code-op,
 .preview .syntax-keyword,
 .preview .syntax-storage,
 .preview .syntax-storage.syntax-type,
@@ -33,12 +38,14 @@
   color: color-mix(in srgb, var(--hl-kw) 32%, var(--fg));
 }
 
+.cm-editor .cm-md-code.cm-code-fn,
 .preview .syntax-entity.syntax-name.syntax-function,
 .preview .syntax-support.syntax-function {
   color: var(--hl-fn);
   color: color-mix(in srgb, var(--hl-fn) 32%, var(--fg));
 }
 
+.cm-editor .cm-md-code.cm-code-type,
 .preview .syntax-entity.syntax-name.syntax-class,
 .preview .syntax-entity.syntax-name.syntax-type,
 .preview .syntax-support.syntax-type,
@@ -47,6 +54,7 @@
   color: color-mix(in srgb, var(--hl-type) 32%, var(--fg));
 }
 
+.cm-editor .cm-md-code.cm-code-punct,
 .preview .syntax-variable,
 .preview .syntax-variable.syntax-parameter {
   color: var(--fg);
