@@ -84,6 +84,14 @@ disk, so unsaved edits stay in the editor. An external editor is still
 available (⌘⇧O). If that editor (or another program) saves the open file, a
 dialog asks whether to reload it.
 
+## Find in the document
+
+Choose **Edit → Find** or press ⌘F (Ctrl+F on Linux and Windows). The search
+dialog opens above the page. From Edit, the app opens Split so you can see the
+matches in the preview. Type a word or phrase to highlight matches, then use
+Enter for the next match or Shift+Enter for the previous one. Escape closes
+the dialog and clears the highlights.
+
 ## Text highlights
 
 Select text in Preview or the reading side of Split. A small palette offers
