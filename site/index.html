@@ -109,12 +109,8 @@
         </p>
         <div class="actions rise rise-4">
           <a class="button" href="#download">Download</a>
-          <a class="quiet" href="#encryption">Explore age encryption</a>
+          <a class="quiet" href="#whats-new">What’s new</a>
         </div>
-        <p class="fine rise rise-4">
-          New: open a .md or .pdf from the file manager · read PDF pages in
-          Preview
-        </p>
         <figure class="shot stage rise rise-4">
           <img
             src="media/reading.png"
@@ -168,6 +164,61 @@
           <li><kbd>⌘⌥E</kbd> Export PDF</li>
         </ul>
       </div>
+
+      <section
+        class="block wrap reveal"
+        id="whats-new"
+        aria-labelledby="whats-new-title"
+      >
+        <div class="local">
+          <div class="prose">
+            <p class="kicker">November 23 – December 1, 2026</p>
+            <h2 id="whats-new-title">What’s new in 0.14–0.15</h2>
+            <p>
+              <a
+                href="https://github.com/mpakus/1537paperstreet/releases/tag/v0.15.0"
+                >Read the 0.15.0 release notes</a
+              >
+            </p>
+          </div>
+          <ul class="points">
+            <li>
+              <h3>Syntax colors inside Markdown</h3>
+              <p>
+                Write <code>```rust</code> above a code sample to see Rust
+                syntax colors in Edit and Split. Change the label to
+                <code>js</code>
+                and the colors update as you type. Blocks without a recognized
+                language stay in plain monospace.
+              </p>
+            </li>
+            <li>
+              <h3>Pick up where you left off</h3>
+              <p>
+                Switch projects and your tabs keep their unsaved edits. Return
+                to a tab to find the same selection and reading position, even
+                when two projects have a file with the same name. In Split, the
+                source and preview each remember their place.
+              </p>
+            </li>
+            <li>
+              <h3>Drop files into tabs</h3>
+              <p>
+                Drag files from Finder, Explorer, or another app onto the
+                window. They open in their original folders. You choose whether
+                to add a new folder to Projects.
+              </p>
+            </li>
+            <li>
+              <h3>Edit YAML, JSON, and TOML</h3>
+              <p>
+                See syntax errors as you edit a config file, then use Format to
+                tidy it. YAML and TOML keep their comments.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <section
         class="block wrap reveal"
@@ -231,7 +282,7 @@
         id="encryption"
         aria-labelledby="encryption-title"
       >
-        <p class="index">01 · New in 0.9.0</p>
+        <p class="index">01 · Encryption</p>
         <div class="prose">
           <h2 id="encryption-title">Your notes, protected with age.</h2>
           <p>
@@ -293,14 +344,6 @@
             >Validation and privacy limits</a
           >
         </div>
-        <p class="fine release-note">
-          Windows: the encrypted-save and original-deletion fix has passed CI on
-          main and awaits the next packaged release.
-          <a
-            href="https://github.com/mpakus/1537paperstreet/blob/main/CHANGELOG.md#unreleased"
-            >See unreleased changes</a
-          >.
-        </p>
       </section>
 
       <section
@@ -475,9 +518,8 @@
         <div class="prose">
           <h2 id="features-title">The room, as it works now</h2>
           <p>
-            More from the latest updates: highlights that travel with your
-            notes, smoother Split editing, and careful saves. All alongside
-            search, tasks, diagrams, and a contents panel you can put away.
+            Mark passages, follow links between notes, and check off tasks as
+            you read. The changes you save stay in your Markdown files.
           </p>
         </div>
         <ul class="catalog">
@@ -547,7 +589,7 @@
               PNG, JPEG, GIF, WebP, SVG, and PDF open in Preview and stay files,
               not text. Ruby, JavaScript, Elixir, and other source files open in
               the editor. Code blocks and quotes have Copy. Format aligns
-              Markdown tables and pretty-prints JSON.
+              Markdown tables and formats YAML, JSON, and TOML files.
             </p>
           </li>
           <li>
@@ -706,9 +748,8 @@
             <li>
               <h3>Safer Markdown rendering</h3>
               <p>
-                Version 0.9.0 includes the patched Markdown sanitizer, with
-                regression checks for unsafe HTML and CSS while preserving
-                supported highlights.
+                The preview filters unsafe HTML and CSS while preserving
+                supported Markdown highlights.
               </p>
             </li>
             <li>
@@ -738,8 +779,8 @@
         <h2 id="download-title">Free, on macOS, Linux, and Windows.</h2>
         <!-- release:info -->
         <p class="release-version">
-          Version 0.9.0 · Released
-          <time datetime="2026-10-19">October 19, 2026</time>
+          Version 0.15.0 · Released
+          <time datetime="2026-12-01">December 1, 2026</time>
         </p>
         <!-- /release:info -->
         <p>
@@ -753,11 +794,11 @@
             <!-- release:macos -->
             <a
               class="button"
-              href="https://github.com/mpakus/1537paperstreet/releases/download/v0.9.0/1537paperstreet_0.9.0_universal.dmg"
+              href="https://github.com/mpakus/1537paperstreet/releases/download/v0.15.0/1537paperstreet_0.15.0_universal.dmg"
               download
               >Download for macOS</a
             >
-            <p class="fine">DMG · 19.7 MB</p>
+            <p class="fine">DMG · 21.9 MB</p>
             <!-- /release:macos -->
           </li>
           <li>
@@ -766,11 +807,11 @@
             <!-- release:linux -->
             <a
               class="button"
-              href="https://github.com/mpakus/1537paperstreet/releases/download/v0.9.0/1537paperstreet_0.9.0_amd64.deb"
+              href="https://github.com/mpakus/1537paperstreet/releases/download/v0.15.0/1537paperstreet_0.15.0_amd64.deb"
               download
               >Download for Linux</a
             >
-            <p class="fine">DEB · 9.0 MB</p>
+            <p class="fine">DEB · 10.2 MB</p>
             <!-- /release:linux -->
           </li>
           <li>
@@ -779,11 +820,11 @@
             <!-- release:windows -->
             <a
               class="button"
-              href="https://github.com/mpakus/1537paperstreet/releases/download/v0.9.0/1537paperstreet_0.9.0_x64-setup.exe"
+              href="https://github.com/mpakus/1537paperstreet/releases/download/v0.15.0/1537paperstreet_0.15.0_x64-setup.exe"
               download
               >Download for Windows</a
             >
-            <p class="fine">EXE · 6.8 MB</p>
+            <p class="fine">EXE · 7.6 MB</p>
             <!-- /release:windows -->
           </li>
         </ul>
@@ -794,7 +835,7 @@
         <div class="actions">
           <a
             class="quiet"
-            href="https://github.com/mpakus/1537paperstreet/blob/main/README.md"
+            href="https://github.com/mpakus/1537paperstreet/blob/main/docs/src/index.md"
             >Read the guide</a
           >
         </div>
