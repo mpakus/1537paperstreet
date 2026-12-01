@@ -19,9 +19,13 @@
   let capped = $state(false)
   let inputEl = $state<HTMLInputElement | undefined>()
 
+  let dialog: HTMLDialogElement
+
   onMount(() => {
+    dialog.showModal()
     inputEl?.focus()
     const onKey = (event: KeyboardEvent) => {
+      event.stopPropagation()
       if (
         !(event.metaKey || event.ctrlKey) ||
         event.key.toLowerCase() !== 'g'
@@ -31,8 +35,12 @@
       event.preventDefault()
       step(event.shiftKey ? -1 : 1)
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const popup = dialog
+    popup.addEventListener('keydown', onKey)
+    return () => {
+      popup.removeEventListener('keydown', onKey)
+      popup.close()
+    }
   })
 
   $effect(() => {
@@ -53,6 +61,11 @@
     })
     return () => cancelAnimationFrame(frame)
   })
+
+  function close() {
+    dialog.close()
+    onclose()
+  }
 
   function paint(host: HTMLElement | null, needle: string) {
     if (!host || !needle) {
@@ -93,52 +106,99 @@
   }
 </script>
 
-<div class="find" role="search">
-  <input
-    bind:this={inputEl}
-    bind:value={query}
-    type="search"
-    placeholder="Find in document"
-    aria-label="Find in document"
-    autocomplete="off"
-    autocorrect="off"
-    spellcheck="false"
-    onkeydown={(event) => {
-      if (event.key === 'Escape') {
-        onclose()
-      }
-      if (event.key === 'Enter' && event.shiftKey) {
-        event.preventDefault()
-        step(-1)
-      } else if (event.key === 'Enter') {
-        event.preventDefault()
-        step(1)
-      }
+<dialog
+  bind:this={dialog}
+  aria-labelledby="find-title"
+  oncancel={(event) => {
+    event.preventDefault()
+    close()
+  }}
+>
+  <form
+    role="search"
+    onsubmit={(event) => {
+      event.preventDefault()
+      step(1)
     }}
-  />
-  <span
-    >{hits.length === 0
-      ? '0'
-      : `${index + 1} of ${hits.length}${capped ? '+' : ''}`}</span
   >
-  <button type="button" onclick={() => step(-1)}>Previous</button>
-  <button type="button" onclick={() => step(1)}>Next</button>
-  <button type="button" onclick={onclose}>Close</button>
-</div>
+    <label id="find-title" for="find-query">Find in document</label>
+    <input
+      id="find-query"
+      bind:this={inputEl}
+      bind:value={query}
+      type="search"
+      autocomplete="off"
+      autocorrect="off"
+      spellcheck="false"
+      onkeydown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          close()
+        } else if (event.key === 'Enter' && event.shiftKey) {
+          event.preventDefault()
+          step(-1)
+        }
+      }}
+    />
+    <div class="actions">
+      <span role="status"
+        >{query
+          ? hits.length
+            ? `${index + 1} of ${hits.length}${capped ? '+' : ''}`
+            : 'No matches'
+          : ''}</span
+      >
+      <button type="button" disabled={!hits.length} onclick={() => step(-1)}
+        >Previous</button
+      >
+      <button type="submit" disabled={!hits.length}>Next</button>
+      <button type="button" onclick={close}>Close</button>
+    </div>
+  </form>
+</dialog>
 
 <style>
-  .find {
+  dialog {
+    position: fixed;
+    inset: calc(var(--titlebar-h) + var(--space-3)) 0 auto;
+    margin: 0 auto;
+    width: min(26rem, calc(100% - 2rem));
+    box-sizing: border-box;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+    color: var(--fg);
+    font: inherit;
+  }
+
+  dialog::backdrop {
+    background: color-mix(in srgb, var(--fg) 12%, transparent);
+  }
+
+  form {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  .actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    background: var(--bg-elev);
-    border-bottom: 1px solid var(--border);
+  }
+
+  .actions span {
+    margin-inline-end: auto;
   }
 
   input {
-    flex: 1;
-    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
     padding: var(--space-1) var(--space-2);
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);

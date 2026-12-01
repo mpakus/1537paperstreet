@@ -9,12 +9,12 @@ Working in the app:
 | ⌘P | Quick-open a file |
 | ⌘⇧P | Switch project |
 | ⌘⇧F | Search in files |
-| ⌘F | Find in preview |
+| ⌘F | Open the Find in document dialog |
 | ⌘G / ⌘⇧G | Next / previous find match |
 | ⌘1 / ⌘2 | Hide projects / tree |
 | ⌘E | Preview / editor |
 | ⌘⇧E | Split |
-| Escape | Leave full-size preview |
+| Escape | Close Find or leave full-size preview |
 | ⌘S | Save |
 | ⌘, | Settings |
 | ⌘⌥E | Export the open document to PDF |

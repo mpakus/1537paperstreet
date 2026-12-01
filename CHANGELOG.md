@@ -10,6 +10,13 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Updated the HTML sanitizer, URL parser, and cookie library to address
   RUSTSEC-2026-0533, RUSTSEC-2026-0592, and RUSTSEC-2026-0594.
 
+## [0.16.0] - 2026-12-01
+
+### Changed
+
+- Find opens in a modal above the current document. Type to highlight matches,
+  use Enter or Shift+Enter to move between them, and press Escape to close.
+
 ## [0.15.1] - 2026-12-01
 
 ### Fixed
@@ -812,7 +819,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
   minimized regression test.
 - ADR-001…ADR-007 and the mdBook user-guide skeleton.
 
-[Unreleased]: https://github.com/mpakus/1537paperstreet/compare/v0.15.1...HEAD
+[Unreleased]: https://github.com/mpakus/1537paperstreet/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/mpakus/1537paperstreet/compare/v0.15.1...v0.16.0
 [0.15.1]: https://github.com/mpakus/1537paperstreet/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/mpakus/1537paperstreet/compare/v0.14.2...v0.15.0
 [0.13.1]: https://github.com/mpakus/1537paperstreet/compare/v0.13.0...v0.13.1
