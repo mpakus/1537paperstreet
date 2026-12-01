@@ -9,6 +9,7 @@ export default defineConfig({
   },
   test: {
     include: ['ui/src/**/*.test.ts'],
+    css: { include: [/styles\/syntax\.css/] },
     environmentMatchGlobs: [
       ['ui/src/lib/find.test.ts', 'happy-dom'],
       ['ui/src/lib/tree.dom.test.ts', 'happy-dom'],
